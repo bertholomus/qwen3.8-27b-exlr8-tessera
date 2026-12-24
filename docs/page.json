@@ -1,0 +1,15 @@
+{
+ "name": "Qwen3.8 27B",
+ "sub": "A 27B model with every weight active, small enough for a 24 GB Mac.",
+ "weights": [
+  {
+   "title": "EXLR8 bit235",
+   "on": "Mac mini",
+   "quantmark": "qwen38-exlr8-bit235"
+  }
+ ],
+ "weights_text": [
+  "At this size some GGUF files stay closer to the original model, as the picture shows. The recipe also shrinks the output layer from BF16 to 4 bits when it loads, to fit in 24 GB. The QuantMark score does not include that step.",
+  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. bit235 means the model's layers use 2.35 bits per weight on average. The word tables stay at 16 bits in the download, so the average over the whole file is higher."
+ ]
+}
