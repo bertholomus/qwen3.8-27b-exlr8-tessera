@@ -1,0 +1,33 @@
+# title: Qwen3.8 27B bit235
+# hardware: Mac mini M4, 24 GB
+# min_tesserax: 0.8.20
+# tested: 2026-12-24 on an M4 with tesserax 0.8.20. It answered a chat of 128,000 tokens, then 2 sessions ran for 40 minutes: 45 requests finished with no errors, and at least 13% of memory stayed free.
+name = "qwen3.8-27b"
+
+[config."generation_config.json"]
+min_p = 0.1
+temperature = 0.6
+top_k = 20
+top_p = 0.95
+
+[lower]
+compute = "bf16"
+
+[serve]
+guided = true
+head_dtype = "int4_g32"
+kv_cache_tokens = 131072
+kv_dtype = "fp8"
+manifest = "bit235"
+max_batch_rows = 512
+max_model_len = 131072
+mtp = 7
+reuse_prefix = true
+sampling_defaults = "model"
+served_model_name = "qwen3.8-27b"
+slots = 2
+spec_adaptive = true
+task = "generate"
+
+[weights]
+hf = "kindlingai/qwen3.8-27b-exlr8-bit235@f107b46b49451e785425f5bc4eee62289b5d5a1e"
