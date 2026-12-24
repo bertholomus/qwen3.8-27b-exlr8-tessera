@@ -18,6 +18,8 @@ Tested settings for running Qwen3.8-27B with [Tessera](https://github.com/kindli
 Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
+This Mac reads new text slowly: a new 8K prompt takes about 2 minutes before the first word, 32K about 10 minutes, and 128K about an hour. Follow-up messages start in under 2 seconds. Keep only [one very long chat](mac-mini-24gb/README.md#long-chats) open at a time.
+
 ## Run a recipe
 
 Install tesserax 0.8.20 or newer. If `tesserax --version` shows an older one:
