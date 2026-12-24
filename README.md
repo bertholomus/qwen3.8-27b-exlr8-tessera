@@ -11,11 +11,11 @@ Tested settings for running Qwen3.8-27B with [Tessera](https://github.com/kindli
 ## Measured speed
 
 <!-- speeds:start -->
-| Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
+| Hardware | Recipe | 1<br>session | 2<br>sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| Mac mini M4, 24 GB | [Qwen3.8 27B bit235](#mac-mini-m4-24-gb-qwen38-27b-bit235) | **17.4** | **20.5** (2 sessions) | **55** (32K) | 131,072 | 131,072 fp8 |
+| Mac&nbsp;mini&nbsp;M4, 24&nbsp;GB | [Qwen3.8 27B bit235](#mac-mini-m4-24-gb-qwen38-27b-bit235) | **17.4** | **20.5** | **55** | 131,072 | 131,072&nbsp;fp8 |
 
-Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
+Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
 This Mac reads new text slowly: a new 8K prompt takes about 2 minutes before the first word, 32K about 10 minutes, and 128K about an hour. Follow-up messages start in under 2 seconds. Keep only [one very long chat](mac-mini-24gb/README.md#long-chats) open at a time.
@@ -64,9 +64,17 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![QuantMark fidelity against bits per weight](docs/weights.svg)](https://kindlingai.github.io/quantmark/models/qwen38/)
 
-| Weights | Used on | Bits per weight | Loaded size | Overall | Code | Agent work | Long text | Reasoning | Prose |
-|---|---|---|---|---|---|---|---|---|---|
-| **EXLR8 bit235** | Mac mini | 3.62 | 12 GiB | **90.5%** | 93.8% | 81.2% | 91.8% | 97.0% | 91.6% |
+| Weights | EXLR8 bit235 |
+| --- | --- |
+| Used on | Mac mini |
+| Bits per weight | 3.62 |
+| Loaded size | 12 GiB |
+| **Fidelity** | **90.5%** |
+| in code | 93.8% |
+| in agent work | 81.2% |
+| in long text | 91.8% |
+| in reasoning | 97.0% |
+| in prose | 91.6% |
 
 [QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache.
 
