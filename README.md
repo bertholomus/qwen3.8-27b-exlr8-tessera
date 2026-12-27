@@ -1,6 +1,6 @@
 # Qwen3.8 27B bit235 on a 24 GB Mac mini
 
-Runs Qwen3.8 27B EXLR8 bit235 with 131,072 tokens of FP8 KV shared by up to 2 sessions, and the model's own MTP drafter. One session can use up to 131,072 tokens of context when the other is idle. It reads pictures too.
+Runs Qwen3.8 27B EXLR8 bit235 with 196,608 tokens of FP8 KV shared by up to 4 sessions, and the model's own MTP drafter. One session can use up to 196,608 tokens of context when the others are idle. It reads pictures too.
 
 This is a big model for this Mac. It writes at an easy reading speed, but it reads new text slowly: a 32K document takes about 10 minutes before the first word. For a faster model on the same Mac, see [Inkling 2 Mini](https://github.com/bertholomus/inkling-2-mini-exlr8-tessera/tree/main/mac-mini-24gb).
 
