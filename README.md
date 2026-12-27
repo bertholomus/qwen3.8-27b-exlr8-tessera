@@ -13,7 +13,7 @@ Tested settings for running Qwen3.8-27B with [Tessera](https://github.com/kindli
 <!-- speeds:start -->
 | Hardware | Recipe | 1<br>session | 2<br>sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| Mac&nbsp;mini&nbsp;M4, 24&nbsp;GB | [Qwen3.8 27B bit235](#mac-mini-m4-24-gb-qwen38-27b-bit235) | **17.4** | **20.5** | **55** | 131,072 | 131,072&nbsp;fp8 |
+| Mac&nbsp;mini&nbsp;M4, 24&nbsp;GB | [Qwen3.8 27B bit235](#mac-mini-m4-24-gb-qwen38-27b-bit235) | **17.4** | **20.5** | **55** | 196,608 | 196,608&nbsp;fp8 |
 
 Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
@@ -33,14 +33,14 @@ Then copy the command for your hardware. The first start downloads the weights.
 <!-- recipes:start -->
 ### Mac mini M4, 24 GB: Qwen3.8 27B bit235
 
-[![Qwen3.8 27B bit235 on Mac mini M4, 24 GB: 17.4 tok/s for one session, 20.5 tok/s in total for 2 sessions, 55 tok/s prefill, 131,072 tokens of context](docs/cards/mac-mini-24gb.svg)](mac-mini-24gb/)
+[![Qwen3.8 27B bit235 on Mac mini M4, 24 GB: 17.4 tok/s for one session, 20.5 tok/s in total for 2 sessions, 55 tok/s prefill, 196,608 tokens of context](docs/cards/mac-mini-24gb.svg)](mac-mini-24gb/)
 
 ```bash
 ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
-tesserax --recipe git+https://github.com/bertholomus/qwen3.8-27b-exlr8-tessera#cb6e95d82b09eb8ae97550509689f6755f118349 serve
+tesserax --recipe git+https://github.com/bertholomus/qwen3.8-27b-exlr8-tessera#b4e885c7b9259fe346553c149c5f85092a6f497c serve
 ```
 
-Tested: 2026-12-24 on an M4 with tesserax 0.8.20. It answered a chat of 128,000 tokens, then 2 sessions ran for 40 minutes: 45 requests finished with no errors, and at least 13% of memory stayed free.
+Tested: 2026-12-24 on an M4 with tesserax 0.8.20. Restored to the verified 4-session 196,608 FP8 KV pool; answered a 128,000-token chat and passed a 40-minute load test with no errors.
 
 **[Recipe and full results](mac-mini-24gb/)**
 <!-- recipes:end -->
@@ -67,8 +67,8 @@ curl http://localhost:8000/v1/chat/completions \
 | Weights | EXLR8 bit235 |
 | --- | --- |
 | Used on | Mac mini |
-| Bits per weight | 3.62 |
-| Loaded size | 12 GiB |
+| Bits per weight | 3.59 |
+| Loaded size | 11 GiB |
 | **Fidelity** | **90.5%** |
 | in code | 93.8% |
 | in agent work | 81.2% |
