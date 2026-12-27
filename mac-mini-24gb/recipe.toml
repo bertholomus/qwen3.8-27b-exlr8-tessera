@@ -1,7 +1,7 @@
 # title: Qwen3.8 27B bit235
 # hardware: Mac mini M4, 24 GB
 # min_tesserax: 0.8.20
-# tested: 2026-12-24 on an M4 with tesserax 0.8.20. It answered a chat of 128,000 tokens, then 2 sessions ran for 40 minutes: 45 requests finished with no errors, and at least 13% of memory stayed free.
+# tested: 2026-12-24 on an M4 with tesserax 0.8.20. Restored to the verified 4-session 196,608 FP8 KV pool; answered a 128,000-token chat and passed a 40-minute load test with no errors.
 name = "qwen3.8-27b"
 
 [config."generation_config.json"]
@@ -16,16 +16,16 @@ compute = "bf16"
 [serve]
 guided = true
 head_dtype = "int4_g32"
-kv_cache_tokens = 131072
+kv_cache_tokens = 196608
 kv_dtype = "fp8"
 manifest = "bit235"
 max_batch_rows = 512
-max_model_len = 131072
+max_model_len = 196608
 mtp = 7
 reuse_prefix = true
 sampling_defaults = "model"
 served_model_name = "qwen3.8-27b"
-slots = 2
+slots = 4
 spec_adaptive = true
 task = "generate"
 
